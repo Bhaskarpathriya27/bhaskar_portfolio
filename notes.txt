@@ -1,0 +1,11 @@
+Hero letter split + stagger (custom component)
+
+Services/Works realistic grids + GSAP scroll reveals
+
+Pinned/scroll-scrub section (Zuneda vibe)
+
+Project detail pages (/works/[slug])
+
+SEO/OG + sitemap/robots
+
+https://codepen.io/GreenSock/pen/BaOQwzd

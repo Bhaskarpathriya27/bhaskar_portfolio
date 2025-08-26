@@ -7,9 +7,15 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"],
+      },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        dark: "#080806",
+        light: "#e7e8e2",
+        muted: "#d1d1c7",
+        text: "#6b645c",
+        black: "#000000",
       },
     },
   },
