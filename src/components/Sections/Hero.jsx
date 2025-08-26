@@ -16,47 +16,46 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      const ready = document.fonts?.ready ?? Promise.resolve();
-      ready.then(() => {
-        const split = new SplitText(titleTextRef.current, {
-          type: "words",
-          wordsClass: "word-mask inline-block align-bottom overflow-hidden",
-        });
-
-        gsap.set(split.words, { yPercent: 110 });
-        gsap.set(imgMaskRef.current, {
-          clipPath: "inset(100% 0% 0% 0%)",
-          willChange: "clip-path",
-        });
-        gsap.set(para.current, {
-          clipPath: "inset(0% 0% 100% 0%)",
-          willChange: "clip-path",
-        });
-        gsap.set(contact.current, {
-          clipPath: "inset(0% 0% 100% 0%)",
-          willChange: "clip-path",
-        });
-        gsap.set(available.current, {
-          clipPath: "inset(0% 0% 100% 0%)",
-          willChange: "clip-path",
-        });
-
-        // 👇 delay added here
-        const tl = gsap.timeline({
-          defaults: { ease: "power3.out", duration: 1.2, delay: 1.2 },
-        });
-
-        tl.to(split.words, { yPercent: 0, stagger: 0.12 }, 0)
-          .to(imgMaskRef.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.25)
-          .to(para.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.4)
-          .to(contact.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.4)
-          .to(available.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.45);
-
-        return () => {
-          tl.kill();
-          split.revert();
-        };
+      const split = SplitText.create(titleTextRef.current, {
+        type: "chars",
       });
+
+      gsap.set(split.chars, {
+        clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+        willChange: "clip-path",
+        y: 110,
+      });
+      gsap.set(imgMaskRef.current, {
+        clipPath: "inset(100% 0% 0% 0%)",
+        willChange: "clip-path",
+      });
+      gsap.set(para.current, {
+        clipPath: "inset(0% 0% 100% 0%)",
+        willChange: "clip-path",
+      });
+      gsap.set(contact.current, {
+        clipPath: "inset(0% 0% 100% 0%)",
+        willChange: "clip-path",
+      });
+      gsap.set(available.current, {
+        clipPath: "inset(0% 0% 100% 0%)",
+        willChange: "clip-path",
+      });
+
+      // 👇 delay added here
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.out", duration: 1.2, delay: 1.2 },
+      });
+
+      tl.to(
+        split.chars,
+        { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.04, y: 0 },
+        0
+      )
+        .to(imgMaskRef.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.25)
+        .to(para.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.4)
+        .to(contact.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.4)
+        .to(available.current, { clipPath: "inset(0% 0% 0% 0%)" }, 0.45);
     },
     { scope: sectionRef }
   );
@@ -150,9 +149,12 @@ export default function Hero() {
         className="cardGroup h-screen relative bg-[#e7e8e2] text-[#262522]"
       >
         {/* Title wrapper (no clipPath needed) */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-24 pointer-events-none select-none">
+        <div
+          ref={titleTextRef}
+          className="my-name absolute left-1/2 -translate-x-1/2 top-24 pointer-events-none select-none"
+          style={{ willChange: "clip-path" }}
+        >
           <div
-            ref={titleTextRef}
             className="font-semibold text-center leading-[0.95] whitespace-nowrap
                      text-[16vw] sm:text-[14vw] md:text-[12vw] lg:text-[9.3vw] tracking-[0.015em]"
             style={{ color: "#0f0f0f" }}

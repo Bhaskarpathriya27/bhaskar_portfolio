@@ -2,6 +2,7 @@ import LenisProvider from "@/components/LenisProvider";
 import "./globals.css";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
+import { generalSans } from "./fonts";
 
 export const metadata = {
   title: "Bhaskar Pathriya - Full Stack Developer",
@@ -12,8 +13,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="antialiased font-[var(--font-sans)]">
+    <html lang="en" className={generalSans.variable}>
+      <body className="antialiased">
         <LenisProvider>
           <Header />
           {children}
